@@ -1,0 +1,389 @@
+{
+  "name": "WF3 - Đề nghị mua hàng có duyệt",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Đề nghị mua hàng",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Người đề nghị",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Bộ phận",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Kinh doanh"
+                  },
+                  {
+                    "option": "Kế toán"
+                  },
+                  {
+                    "option": "Kho"
+                  },
+                  {
+                    "option": "Thu mua"
+                  },
+                  {
+                    "option": "Marketing"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mặt hàng",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Số lượng",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Đơn giá",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Lý do",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7c4fdf1d-774c-4b09-8669-e8512d1fb05f",
+      "name": "On form submission",
+      "webhookId": "515b499c-82f2-41d9-9757-b88e8675c27d"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json;\nconst tong = Number(d['Số lượng']) * Number(d['Đơn giá']);\nreturn { json: { ...d, tong_tien: tong, cap_duyet: tong > 20000000 ? 'Giám đốc' : 'Trưởng bộ phận' } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7bf3fb4f-43d2-48d5-9ff1-48038d5cd15d",
+      "name": "TinhTien"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "=📝 ĐỀ NGHỊ MUA HÀNG MỚI\nNgười đề nghị: {{ $json['Người đề nghị'] }} ({{ $json['Bộ phận'] }})\nMặt hàng: {{ $json['Mặt hàng'] }} x {{ $json['Số lượng'] }}\nĐơn giá: {{ Number($json['Đơn giá']).toLocaleString('vi-VN') }} đ\nTổng tiền: {{ $json.tong_tien.toLocaleString('vi-VN') }} đ\nLý do: {{ $json['Lý do'] }}\nCấp duyệt: {{ $json.cap_duyet }}\n\n👉 Duyệt tại: {{ $execution.resumeFormUrl }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1eadccd0-a2cf-49f4-ae29-8cee609b1d77",
+      "name": "Send a text message",
+      "webhookId": "29972bb3-774b-4b38-a76c-d2e94d8dfb60",
+      "credentials": {
+        "telegramApi": {
+          "id": "RjMqwR6zN2fGWglM",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Phê duyệt đề nghị mua hàng",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Quyết định ",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Duyệt"
+                  },
+                  {
+                    "option": "Từ chối"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ghi chú"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "19e0c421-5182-4e03-b926-f96e94695a53",
+      "name": "Wait",
+      "webhookId": "0fdd529f-8e1d-44cb-8753-0685445bd359"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 749161531,
+          "mode": "list",
+          "cachedResultName": "DeNghiMua",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=749161531"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "thoi_gian": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "nguoi_de_nghi": "={{ $('TinhTien').item.json['Người đề nghị'] }}",
+            "bo_phan": "={{ $('TinhTien').item.json['Bộ phận'] }}",
+            "mat_hang": "={{ $('TinhTien').item.json['Mặt hàng'] }}",
+            "so_luong": "={{ $('TinhTien').item.json['Số lượng'] }}",
+            "don_gia": "={{ $('TinhTien').item.json['Đơn giá'] }}",
+            "tong_tien": "={{ $('TinhTien').item.json.tong_tien }}",
+            "ly_do": "={{ $('TinhTien').item.json['Lý do'] }}",
+            "nguoi_duyet": "={{ $('TinhTien').item.json.cap_duyet }}",
+            "trang_thai": "={{ $json['Quyết định '] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "thoi_gian",
+              "displayName": "thoi_gian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nguoi_de_nghi",
+              "displayName": "nguoi_de_nghi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "bo_phan",
+              "displayName": "bo_phan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mat_hang",
+              "displayName": "mat_hang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "so_luong",
+              "displayName": "so_luong",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "don_gia",
+              "displayName": "don_gia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tong_tien",
+              "displayName": "tong_tien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ly_do",
+              "displayName": "ly_do",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nguoi_duyet",
+              "displayName": "nguoi_duyet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trang_thai",
+              "displayName": "trang_thai",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ],
+      "id": "8cdd1f4a-f68f-4ed8-813d-01bfc207987a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "=\n{{ String(Object.values($('Wait').first().json)[0]).normalize('NFC') === 'Duyệt'.normalize('NFC') ? '✅ ĐÃ DUYỆT' : '❌ TỪ CHỐI' }}\nĐề nghị: {{ $('TinhTien').item.json['Mặt hàng'] }} x {{ $('TinhTien').item.json['Số lượng'] }}\nNgười đề nghị: {{ $('TinhTien').item.json['Người đề nghị'] }} ({{ $('TinhTien').item.json['Bộ phận'] }})\nTổng tiền: {{ $('TinhTien').item.json.tong_tien.toLocaleString('vi-VN') }} đ\nDuyệt bởi: {{ $('TinhTien').item.json.cap_duyet }}\nGhi chú: {{ $('Wait').first().json['Ghi chú'] }}\n{{ String(Object.values($('Wait').first().json)[0]).normalize('NFC') === 'Duyệt'.normalize('NFC') ? 'Bộ phận Thu mua tiếp nhận và xử lý.' : '' }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "916c77e6-4911-4777-9efb-c83ec2311765",
+      "name": "Send a text message1",
+      "webhookId": "e3eed9d7-9235-4b59-a30e-a7ace83476db",
+      "credentials": {
+        "telegramApi": {
+          "id": "RjMqwR6zN2fGWglM",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "TinhTien",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TinhTien": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "fdf3e6b9-2ed2-42e6-967b-ed95dacf64e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "62af1aa0a55385425e047adc2bd0b595b3cf247022bfb813b833783687101dde"
+  },
+  "nodeGroups": [],
+  "id": "ESvKAlAUvbpCsZzM",
+  "tags": []
+}

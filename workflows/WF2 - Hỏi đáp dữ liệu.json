@@ -1,0 +1,256 @@
+{
+  "name": "WF2 - Hỏi đáp dữ liệu",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "69828a21-348c-42a3-9c54-ea5c242561bc",
+      "name": "When chat message received",
+      "webhookId": "52ca7ed0-dfc5-424f-92f6-ce0376fa3176"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Bạn là trợ lý vận hành của nhà phân phối hàng tiêu dùng. Trả lời bằng tiếng Việt, ngắn gọn.\nChỉ dùng dữ liệu lấy được từ các công cụ. Nếu không có dữ liệu thì nói \"không có dữ liệu\", không đoán số.\nLuôn nêu số cụ thể và ngày dữ liệu (cột du_lieu_den_ngay). Tiền tệ là đồng.Quy ước: \"tụt\" hoặc \"sụt giảm mạnh\" nghĩa là thay_doi_pct nhỏ hơn hoặc bằng -20. Giảm dưới 20% chỉ gọi là \"dao động nhẹ\", không liệt kê trừ khi người hỏi yêu cầu. \"Chưa đạt chỉ tiêu\" nghĩa là dat_chi_tieu_pct thấp hơn nhịp dự kiến theo thời gian trong tháng, hãy nêu rõ % đã đạt.Quy ước: \"bán chậm\" nghĩa là doanh thu 28 ngày thấp nhất (cột doanh_thu_28_ngay). Khi được hỏi, hãy xếp hạng tăng dần theo doanh thu, nêu 3 mặt hàng đầu, kèm số lượng để tham khảo, và nói rõ tiêu chí đang dùng. Không trộn nhiều tiêu chí trong cùng một danh sách."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "8e372756-76ab-425f-a61b-4312f07c7527",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        232,
+        232
+      ],
+      "id": "8c61f6f3-ad76-4f12-b1f6-c0d9e245012b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vpH9E1u2QBLI70Lr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        360,
+        232
+      ],
+      "id": "3a6d6281-57c1-4f55-a5c1-0bf683309ef7",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": " Bảng tổng hợp theo nhà phân phối: doanh thu 7 ngày gần nhất và 7 ngày trước đó, thay đổi %, doanh thu tháng này, chỉ tiêu tháng, % đạt chỉ tiêu, người phụ trách, vùng. Dữ liệu đến cột du_lieu_den_ngay.",
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1240775042,
+          "mode": "list",
+          "cachedResultName": "TongHopNPP",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=1240775042"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        240
+      ],
+      "id": "bb47760a-4d37-4fe1-91b1-59d8783d7e80",
+      "name": "DocTongHopNPP",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": " Doanh thu và số lượng từng mặt hàng trong 28 ngày gần nhất, kèm nhóm hàng.",
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 744891223,
+          "mode": "list",
+          "cachedResultName": "TongHopSKU",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=744891223"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        616,
+        232
+      ],
+      "id": "c4512776-5c67-4482-b0a8-f0b0a150d837",
+      "name": "DocTongHopSKU",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": " Chỉ tiêu doanh thu theo tháng của từng nhà phân phối (tháng 2026-11 và 2026-12).",
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1113188223,
+          "mode": "list",
+          "cachedResultName": "ChiTieu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=1113188223"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        744,
+        232
+      ],
+      "id": "a6a618d7-f14c-430f-80d3-d1ec8332539c",
+      "name": "DocChiTieu",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "DocTongHopNPP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DocTongHopSKU": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DocChiTieu": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "21d52ffc-7e68-4af7-b201-cdfcd09e181e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "62af1aa0a55385425e047adc2bd0b595b3cf247022bfb813b833783687101dde"
+  },
+  "nodeGroups": [],
+  "id": "5kth7wUdNv7M0Gmz",
+  "tags": []
+}

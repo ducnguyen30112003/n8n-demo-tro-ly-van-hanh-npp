@@ -1,0 +1,347 @@
+{
+  "name": "WF1 - Báo cáo sáng tự động",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        480
+      ],
+      "id": "de3a3a14-3133-4c13-83d4-c51a0b782edc",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=\nBạn là chuyên viên phân tích phân phối. Dựa DUY NHẤT vào số liệu JSON bên dưới, viết bản tin buổi sáng 8-10 dòng bằng tiếng Việt cho giám đốc kinh doanh:\n- 1 câu tổng quan doanh thu hôm qua và 7 ngày gần nhất.\n- 3 điểm sáng (nêu tên nhà phân phối và số cụ thể).\n- Các điểm cần chú ý: nêu tên nhà phân phối tụt trên 20%, % giảm, người phụ trách, và nhà phân phối chậm tiến độ chỉ tiêu tháng (nếu có).\n- 1 đề xuất hành động cụ thể cho ngày hôm nay.\nKhông suy đoán số ngoài dữ liệu. Không dùng ký hiệu markdown như ** hay #.\n\nSố liệu:\n{{ JSON.stringify($json.summary) }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1152,
+        576
+      ],
+      "id": "7648ce23-0368-4478-b77a-8d1ea37f5c4c",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vpH9E1u2QBLI70Lr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1113188223,
+          "mode": "list",
+          "cachedResultName": "ChiTieu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=1113188223"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        576
+      ],
+      "id": "f662bf7f-3224-49f5-86e6-5f3654dd09e8",
+      "name": "ChiTieu",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 984185503,
+          "mode": "list",
+          "cachedResultName": "DoanhSo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=984185503"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        32,
+        576
+      ],
+      "id": "f3ef5e6e-5968-4530-9bde-fc14b4ef30a9",
+      "name": "DoanhSo",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1296981378,
+          "mode": "list",
+          "cachedResultName": "NPP",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=1296981378"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        576
+      ],
+      "id": "9ae64fb6-c54f-4dcb-b362-ef9dfdb32fd1",
+      "name": "NPP",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM",
+          "mode": "list",
+          "cachedResultName": "Demo_PhanPhoi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1555931545,
+          "mode": "list",
+          "cachedResultName": "SKU",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RsDaJoOiYzqIvIE6hmkOUA_LvStpkCBZItkuBiRhMJM/edit#gid=1555931545"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        576
+      ],
+      "id": "c679bf96-2499-455d-947e-56b8aa5915b2",
+      "name": "SKU",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q9ZZrazwtetzCG9J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Code node: \"Run Once for All Items\" =====\nconst rows   = $('DoanhSo').all().map(i => i.json);\nconst target = $('ChiTieu').all().map(i => i.json);\nconst npps   = $('NPP').all().map(i => i.json);\nconst skus   = $('SKU').all().map(i => i.json);\n\nconst toDate = s => new Date(String(s).slice(0, 10) + 'T00:00:00');\nconst p2     = n => String(n).padStart(2, '0');\nconst key    = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;   // theo giờ máy, không lệch múi giờ\nconst addDay = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };\nconst money  = v => Math.round(v).toLocaleString('vi-VN') + ' đ';\n\nconst data = rows.map(r => ({ d: toDate(r.ngay), npp: r.ma_npp, sku: r.ma_sku, rev: Number(r.doanh_thu) }));\nconst maxD = new Date(Math.max(...data.map(r => r.d)));       // \"hôm qua\" = ngày mới nhất có dữ liệu\nconst sumRange = (list, from, to) => list.filter(r => r.d >= from && r.d <= to).reduce((s, r) => s + r.rev, 0);\n\n// 1) Doanh thu ngày mới nhất & so với cùng thứ tuần trước\nconst yRev = sumRange(data, maxD, maxD);\nconst lastWeekSameDay = sumRange(data, addDay(maxD, -7), addDay(maxD, -7));\n\n// 2) Từng NPP: 7 ngày gần nhất so với 7 ngày trước đó\nconst w1 = [addDay(maxD, -6), maxD], w0 = [addDay(maxD, -13), addDay(maxD, -7)];\nconst nameOf = Object.fromEntries(npps.map(n => [n.ma_npp, n.ten_npp]));\nconst regionOf = Object.fromEntries(npps.map(n => [n.ma_npp, n.vung]));\nconst ownerOf = Object.fromEntries(npps.map(n => [n.ma_npp, n.nguoi_phu_trach]));\nconst perNpp = npps.map(n => {\n  const mine = data.filter(r => r.npp === n.ma_npp);\n  const a = sumRange(mine, ...w0), b = sumRange(mine, ...w1);\n  return { ma: n.ma_npp, ten: n.ten_npp, vung: n.vung, phu_trach: n.nguoi_phu_trach,\n           tuan_truoc: a, tuan_nay: b, thay_doi_pct: a ? Math.round((b - a) / a * 1000) / 10 : null };\n});\nconst canhBao = perNpp.filter(p => p.thay_doi_pct !== null && p.thay_doi_pct <= -20)\n                      .sort((x, y) => x.thay_doi_pct - y.thay_doi_pct);\nconst byWeek = [...perNpp].sort((x, y) => y.tuan_nay - x.tuan_nay);\n\n// 3) Tiến độ chỉ tiêu tháng của ngày mới nhất\nconst ym = key(maxD).slice(0, 7);\nconst monthData = data.filter(r => key(r.d).slice(0, 7) === ym);\nconst daysSold = new Set(monthData.map(r => key(r.d))).size;\nlet totalDays = 0; const first = new Date(maxD.getFullYear(), maxD.getMonth(), 1);\nfor (let d = new Date(first); d.getMonth() === maxD.getMonth(); d = addDay(d, 1)) if (d.getDay() !== 0) totalDays++;\nconst nhipDuKien = daysSold / totalDays;                     // đã bán bao nhiêu % số ngày làm việc của tháng\nconst tienDo = npps.map(n => {\n  const t = target.find(x => x.thang === ym && x.ma_npp === n.ma_npp);\n  const rev = monthData.filter(r => r.npp === n.ma_npp).reduce((s, r) => s + r.rev, 0);\n  const tg = t ? Number(t.chi_tieu_doanh_thu) : 0;\n  const pct = tg ? rev / tg : null;\n  return { ma: n.ma_npp, ten: n.ten_npp, vung: n.vung, da_ban: rev, chi_tieu: tg,\n           dat_pct: pct === null ? null : Math.round(pct * 1000) / 10,\n           cham_tien_do: pct !== null && pct * 100 < nhipDuKien * 100 - 3 };   // chậm hơn nhịp dự kiến trên 3 điểm %\n});\nconst chamTienDo = tienDo.filter(t => t.cham_tien_do).sort((a, b) => a.dat_pct - b.dat_pct);\n\n// 4) Mặt hàng 28 ngày gần nhất\nconst skuRev = skus.map(s => ({ ma: s.ma_sku, ten: s.ten_sp, doanh_thu_28_ngay: sumRange(data.filter(r => r.sku === s.ma_sku), addDay(maxD, -27), maxD) }))\n                   .sort((a, b) => a.doanh_thu_28_ngay - b.doanh_thu_28_ngay);\n\nconst summary = {\n  ngay_bao_cao: key(maxD),\n  doanh_thu_ngay: money(yRev),\n  so_voi_cung_thu_tuan_truoc_pct: lastWeekSameDay ? Math.round((yRev - lastWeekSameDay) / lastWeekSameDay * 1000) / 10 : null,\n  tong_7_ngay: money(sumRange(data, ...w1)),\n  tong_7_ngay_truoc: money(sumRange(data, ...w0)),\n  top3_npp_7_ngay: byWeek.slice(0, 3).map(p => ({ ten: p.ten, doanh_thu: money(p.tuan_nay) })),\n  canh_bao_tut_tren_20pct: canhBao.map(p => ({ ten: p.ten, vung: p.vung, phu_trach: p.phu_trach, thay_doi_pct: p.thay_doi_pct, tuan_truoc: money(p.tuan_truoc), tuan_nay: money(p.tuan_nay) })),\n  tien_do_chi_tieu_thang: { thang: ym, nhip_du_kien_pct: Math.round(nhipDuKien * 1000) / 10,\n    cham_tien_do: chamTienDo.map(t => ({ ten: t.ten, vung: t.vung, dat_pct: t.dat_pct, da_ban: money(t.da_ban), chi_tieu: money(t.chi_tieu) })) },\n  mat_hang_ban_cham_28_ngay: skuRev.slice(0, 2).map(s => ({ ten: s.ten, doanh_thu: money(s.doanh_thu_28_ngay) })),\n};\n\n// Văn bản số liệu thô, dùng khi chưa nối AI\nconst lines = [\n  `BÁO CÁO NGÀY ${summary.ngay_bao_cao}`,\n  `Doanh thu ngày: ${summary.doanh_thu_ngay} (${summary.so_voi_cung_thu_tuan_truoc_pct}% so với cùng thứ tuần trước)`,\n  `7 ngày gần nhất: ${summary.tong_7_ngay} | 7 ngày trước đó: ${summary.tong_7_ngay_truoc}`,\n  `⚠️ Nhà phân phối tụt trên 20%: ` + (canhBao.length ? canhBao.map(p => `${p.ten} (${p.thay_doi_pct}%)`).join('; ') : 'không có'),\n];\nreturn [{ json: { summary, text: lines.join('\\n') } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        576
+      ],
+      "id": "17419432-5700-42da-b153-a13d7d68565a",
+      "name": "TinhBaoCao"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "= {{ $json.content.parts[0].text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1504,
+        576
+      ],
+      "id": "f7af1d4c-873f-4019-870b-dbcdf1f8e595",
+      "name": "Send a text message",
+      "webhookId": "9aa1b701-9aed-4b77-8efa-3182801df0f3",
+      "credentials": {
+        "telegramApi": {
+          "id": "RjMqwR6zN2fGWglM",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        672
+      ],
+      "id": "d3f48bc7-80ee-4e48-951e-30a760d39d57",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "DoanhSo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SKU": {
+      "main": [
+        [
+          {
+            "node": "TinhBaoCao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DoanhSo": {
+      "main": [
+        [
+          {
+            "node": "ChiTieu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ChiTieu": {
+      "main": [
+        [
+          {
+            "node": "NPP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NPP": {
+      "main": [
+        [
+          {
+            "node": "SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TinhBaoCao": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "DoanhSo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "52e75d94-fccb-4308-b969-fd96ae6f5fdd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "62af1aa0a55385425e047adc2bd0b595b3cf247022bfb813b833783687101dde"
+  },
+  "nodeGroups": [],
+  "id": "L2WOv7J62KOa3tvl",
+  "tags": []
+}
