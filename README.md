@@ -2,6 +2,8 @@
 
 Demo cá nhân mô phỏng một bài toán của bộ phận phân tích dữ liệu hệ thống phân phối: **báo cáo doanh số hằng ngày, hỏi đáp dữ liệu bằng tiếng Việt, và quy trình đề nghị mua hàng có phê duyệt**, xây bằng n8n, Google Sheets, Telegram và Google Gemini.
 
+**Video demo (2 phút, có phụ đề):** [Demo_n8n_TroLyVanHanhNPP.mp4](Demo_n8n_TroLyVanHanhNPP.mp4)
+
 > **Về dữ liệu:** toàn bộ dữ liệu (nhà phân phối, mặt hàng, doanh số, chỉ tiêu, tên người) do tôi tự tạo cho demo này. Đây không phải dữ liệu thật của doanh nghiệp nào.
 
 ## 1. Bài toán
@@ -76,6 +78,7 @@ README.md                 Tài liệu này
 Tu-dien-du-lieu.md        Mô tả bảng và cột dữ liệu
 So-do-quy-trinh.html      Sơ đồ 3 workflow
 Demo_PhanPhoi.xlsx        Dữ liệu demo (gồm hai bảng tóm tắt cho WF2)
+Demo_n8n_TroLyVanHanhNPP.mp4  Video demo
 code-node_bao-cao.js      Mã tính toán của WF1
 workflows/               3 file workflow n8n (xuất JSON)
 ```
